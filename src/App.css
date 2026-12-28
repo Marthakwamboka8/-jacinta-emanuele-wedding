@@ -1,0 +1,970 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* =========================================
+   1. DESIGN SYSTEM
+========================================= */
+
+:root {
+  --burgundy: #521820;
+  --deep-wine: #310d13;
+  --wine-light: #762c38;
+  --gold: #d9b778;
+  --gold-light: #f0d9a9;
+  --cream: #f8f0e5;
+  --ivory: #fffaf3;
+  --muted: #d9c8b8;
+
+  --font-heading: 'Great Vibes', cursive;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-label: 'Montserrat', sans-serif;
+
+  --transition: 0.4s ease;
+}
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
+body {
+  background: var(--deep-wine);
+  color: var(--cream);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--deep-wine);
+}
+
+/* =========================================
+   3. OPENING ENVELOPE EXPERIENCE
+========================================= */
+
+.envelope-screen {
+  min-height: 100svh;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(125, 48, 62, 0.8),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #46131c,
+      #260a10 75%
+    );
+
+  position: relative;
+  overflow: hidden;
+}
+
+.envelope-screen::before,
+.envelope-screen::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(217, 183, 120, 0.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.envelope-screen::before {
+  top: -180px;
+  left: -120px;
+}
+
+.envelope-screen::after {
+  bottom: -200px;
+  right: -120px;
+}
+
+.envelope-wrapper {
+  width: min(85vw, 490px);
+  perspective: 1400px;
+  position: relative;
+  z-index: 1;
+}
+
+.envelope {
+  width: 100%;
+  aspect-ratio: 1.55;
+  position: relative;
+  background: var(--burgundy);
+  box-shadow:
+    0 35px 80px rgba(0, 0, 0, 0.45),
+    0 5px 20px rgba(0, 0, 0, 0.2);
+
+  animation: floatEnvelope 5s ease-in-out infinite;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    #722b38,
+    #46131e
+  );
+}
+
+.envelope-letter {
+  position: absolute;
+  width: 88%;
+  height: 90%;
+  left: 6%;
+  top: 3%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fffaf2,
+      #eee0cc
+    );
+
+  color: var(--burgundy);
+  text-align: center;
+  padding: 25px 8px;
+  z-index: 2;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 1s ease;
+}
+
+.envelope-letter p {
+  font-family: var(--font-label);
+  letter-spacing: 3px;
+  font-size: 9px;
+}
+
+.envelope-letter h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 6vw, 42px);
+  font-weight: 400;
+  margin-top: 12px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    145deg,
+    #812e3b,
+    #541522
+  );
+
+  clip-path: polygon(
+    0 0,
+    50% 58%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    145deg,
+    #a03d4c,
+    #641b29
+  );
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    50% 63%
+  );
+
+  transform-origin: top;
+  transition: transform 0.9s ease;
+  z-index: 4;
+}
+
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  transform: translate(-50%, -50%);
+
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+
+  border: 2px solid var(--gold);
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #e0bd7b,
+      #a87536 65%,
+      #70451f
+    );
+
+  color: #fff0cb;
+  font-family: var(--font-heading);
+  font-size: 27px;
+
+  z-index: 5;
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.25);
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+.wax-seal span {
+  font-size: 15px;
+}
+
+.envelope-caption {
+  font-family: var(--font-label);
+  color: var(--gold-light);
+  letter-spacing: 4px;
+  font-size: 10px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.envelope-instruction {
+  font-family: var(--font-body);
+  font-style: italic;
+  letter-spacing: 1px;
+  font-size: 18px;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   4. MAIN INVITATION BACKGROUND
+========================================= */
+
+.invitation-content {
+  background: var(--deep-wine);
+  animation: pageReveal 1s ease both;
+}
+
+.glass-invitation {
+  min-height: 100svh;
+  padding: 75px 25px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    linear-gradient(
+      rgba(38, 10, 16, 0.48),
+      rgba(38, 10, 16, 0.72)
+    ),
+    url("./images/jacy,manu wedding.jpeg")
+    center / cover no-repeat;
+
+  position: relative;
+  isolation: isolate;
+}
+
+.glass-invitation::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(217, 183, 120, 0.25);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =========================================
+   5. GLASS INVITATION CARD
+========================================= */
+
+.glass-card {
+  width: min(100%, 570px);
+  padding: 75px 38px;
+
+  text-align: center;
+  position: relative;
+
+  color: var(--ivory);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.24),
+      rgba(255, 255, 255, 0.07)
+    );
+
+  border: 1px solid rgba(240, 217, 169, 0.85);
+
+  outline: 1px solid rgba(240, 217, 169, 0.3);
+  outline-offset: 9px;
+
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.25),
+    inset 0 0 35px rgba(255, 255, 255, 0.05);
+
+  animation: revealGlass 1.4s ease both;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(240, 217, 169, 0.4);
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  line-height: 1.8;
+  color: var(--gold-light);
+  margin-bottom: 30px;
+}
+
+.couple-names {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(68px, 12vw, 105px);
+  line-height: 1.15;
+  color: var(--ivory);
+  margin: 15px 0;
+}
+
+.couple-names span {
+  display: block;
+  font-size: 0.48em;
+  color: var(--gold-light);
+  margin: 5px;
+}
+
+.gold-line {
+  width: 85px;
+  height: 1px;
+  background: var(--gold);
+  margin: 30px auto;
+  position: relative;
+}
+
+.gold-line::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 9px;
+  background: var(--deep-wine);
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.glass-card .gold-line::after {
+  background: rgba(90, 50, 45, 0.8);
+}
+
+.invitation-text {
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.6;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.wedding-date {
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--gold-light);
+  margin-top: 35px;
+  letter-spacing: 1px;
+}
+
+.wedding-time {
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 12px;
+}
+
+.glass-card .venue {
+  margin-top: 35px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.venue strong {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.venue p {
+  margin-top: 7px;
+}
+
+.reception {
+  font-family: var(--font-heading);
+  color: var(--gold-light);
+  font-size: 34px;
+  margin-top: 30px;
+}
+
+/* =========================================
+   6. GENERAL SECTIONS
+========================================= */
+
+.section {
+  padding: 105px 25px;
+  text-align: center;
+  position: relative;
+}
+
+.section h2 {
+  font-family: var(--font-heading);
+  color: var(--gold-light);
+  font-size: clamp(45px, 7vw, 65px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 10px 0 25px;
+}
+
+.section-description {
+  max-width: 480px;
+  margin: 0 auto;
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* =========================================
+   7. COUNTDOWN
+========================================= */
+
+.countdown {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(103, 37, 49, 0.5),
+      transparent 70%
+    ),
+    var(--deep-wine);
+}
+
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 45px;
+}
+
+.countdown-item {
+  min-width: 105px;
+  padding: 24px 15px;
+
+  border: 1px solid rgba(217, 183, 120, 0.45);
+  background: rgba(255, 255, 255, 0.025);
+
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    border-color var(--transition);
+}
+
+.countdown-item:hover {
+  background: rgba(217, 183, 120, 0.08);
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.countdown-item strong {
+  display: block;
+  font-size: 42px;
+  font-weight: 400;
+  color: var(--gold-light);
+}
+
+.countdown-item span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-label);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* =========================================
+   8. COUPLE'S STORY
+========================================= */
+
+.story {
+  background: var(--cream);
+  color: var(--burgundy);
+}
+
+.story .eyebrow {
+  color: var(--burgundy);
+}
+
+.story h2 {
+  color: var(--burgundy);
+}
+
+.story .gold-line::after {
+  background: var(--cream);
+}
+
+.story p:not(.eyebrow) {
+  max-width: 570px;
+  margin: auto;
+  font-size: 22px;
+  line-height: 1.9;
+  color: #65444a;
+}
+
+/* =========================================
+   9. RSVP
+========================================= */
+
+.rsvp {
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(111, 42, 55, 0.35),
+      transparent 65%
+    ),
+    var(--deep-wine);
+}
+
+.rsvp-form {
+  width: min(100%, 440px);
+  margin: 40px auto 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-align: left;
+}
+
+.rsvp-form label {
+  font-family: var(--font-label);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-top: 12px;
+}
+
+.rsvp-form input,
+.rsvp-form select {
+  width: 100%;
+  padding: 17px 18px;
+
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--cream);
+
+  border: 1px solid rgba(217, 183, 120, 0.4);
+  border-radius: 0;
+
+  outline: none;
+  transition:
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rsvp-form input::placeholder {
+  color: #c3aa9f;
+}
+
+.rsvp-form select option {
+  color: var(--deep-wine);
+  background: var(--cream);
+}
+
+.gold-button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 18px 25px;
+
+  background: linear-gradient(
+    135deg,
+    #e8cc91,
+    #c69d5e
+  );
+
+  color: var(--deep-wine);
+  border: 1px solid var(--gold-light);
+
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+.gold-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(217, 183, 120, 0.2);
+  background: var(--cream);
+}
+
+.gold-button:active {
+  transform: translateY(0);
+}
+
+.success-message {
+  max-width: 440px;
+  margin: 35px auto;
+  padding: 35px 25px;
+
+  border: 1px solid rgba(217, 183, 120, 0.5);
+  background: rgba(255, 255, 255, 0.04);
+
+  color: var(--gold-light);
+}
+
+.success-message h3 {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+/* =========================================
+   10. FOOTER
+========================================= */
+
+.wedding-footer {
+  text-align: center;
+  padding: 65px 20px 45px;
+
+  background: #22080d;
+  border-top: 1px solid rgba(217, 183, 120, 0.25);
+}
+
+.wedding-footer h2 {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--gold-light);
+}
+
+.wedding-footer p {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.wedding-footer .gold-line {
+  margin: 25px auto;
+}
+
+.wedding-footer span {
+  font-family: var(--font-label);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* =========================================
+   11. ANIMATIONS
+========================================= */
+
+@keyframes floatEnvelope {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes revealGlass {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   12. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+  .envelope-wrapper {
+    width: min(88vw, 420px);
+  }
+
+  .envelope-screen {
+    gap: 25px;
+  }
+
+  .wax-seal {
+    width: 65px;
+    height: 65px;
+    font-size: 23px;
+  }
+
+  .glass-invitation {
+    padding: 50px 25px;
+  }
+
+  .glass-card {
+    padding: 60px 23px;
+  }
+
+  .couple-names {
+    font-size: clamp(62px, 15vw, 85px);
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .section {
+    padding: 75px 22px;
+  }
+
+  .countdown-grid {
+    gap: 10px;
+  }
+
+  .countdown-item {
+    min-width: 75px;
+    padding: 17px 10px;
+  }
+
+  .countdown-item strong {
+    font-size: 32px;
+  }
+
+  .story p:not(.eyebrow) {
+    font-size: 19px;
+  }
+
+  .wedding-footer {
+    padding: 50px 20px 35px;
+  }
+}
+
+/* =========================================
+   13. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   ELEGANT RSVP FORM
+========================================== */
+
+.rsvp-form {
+  width: 100%;
+  max-width: 480px;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #4a2a1a;
+}
+
+.rsvp-form input,
+.rsvp-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1px solid rgba(74, 42, 26, 0.25);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.65);
+  color: #4a2a1a;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus {
+  border-color: #a77b50;
+  box-shadow: 0 0 0 3px rgba(167, 123, 80, 0.12);
+}
+
+.rsvp-form input::placeholder {
+  color: #9b8a80;
+}
+
+.rsvp-button {
+  width: 100%;
+  padding: 17px;
+  margin-top: 8px;
+  border: 1px solid #713044;
+  border-radius: 3px;
+  background: #713044;
+  color: #fffaf5;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rsvp-button:hover {
+  background: #4a1e2c;
+  border-color: #4a1e2c;
+}
+
+.rsvp-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #a52a2a;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.success-message {
+  max-width: 480px;
+  margin: 35px auto;
+  padding: 30px;
+  border: 1px solid rgba(167, 123, 80, 0.5);
+  background: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+
+.success-message h3 {
+  color: #713044;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.success-message p {
+  color: #4a2a1a;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .rsvp-form {
+    gap: 18px;
+  }
+
+  .rsvp-form input,
+  .rsvp-form select {
+    padding: 14px;
+  }
+}
+
