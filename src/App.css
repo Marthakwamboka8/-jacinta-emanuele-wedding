@@ -850,18 +850,24 @@ select:focus-visible {
   }
 }
 
+
 /* ==========================================
-   ELEGANT RSVP FORM
+   ELEGANT BURGUNDY RSVP FORM
 ========================================== */
 
 .rsvp-form {
   width: 100%;
   max-width: 480px;
   margin: 40px auto 0;
+  padding: 35px;
   display: flex;
   flex-direction: column;
   gap: 22px;
   text-align: left;
+
+  background: rgba(82, 24, 32, 0.65);
+  border: 1px solid rgba(217, 183, 120, 0.45);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
 }
 
 .form-group {
@@ -875,7 +881,7 @@ select:focus-visible {
   font-size: 0.75rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #4a2a1a;
+  color: #f0d9a9;
 }
 
 .rsvp-form input,
@@ -883,52 +889,108 @@ select:focus-visible {
   width: 100%;
   box-sizing: border-box;
   padding: 16px 18px;
-  border: 1px solid rgba(74, 42, 26, 0.25);
+
+  background: #310d13;
+  color: #fffaf3;
+
+  border: 1px solid rgba(217, 183, 120, 0.45);
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.65);
-  color: #4a2a1a;
+
   font-family: "Montserrat", sans-serif;
   font-size: 0.9rem;
+
   outline: none;
-  transition: border-color 0.3s ease,
-              box-shadow 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+.rsvp-form input::placeholder {
+  color: #c9b4aa;
 }
 
 .rsvp-form input:focus,
 .rsvp-form select:focus {
-  border-color: #a77b50;
-  box-shadow: 0 0 0 3px rgba(167, 123, 80, 0.12);
+  border-color: #f0d9a9;
+  background: #46131c;
+  box-shadow: 0 0 0 3px rgba(217, 183, 120, 0.12);
 }
 
-.rsvp-form input::placeholder {
-  color: #9b8a80;
+.rsvp-form select option {
+  background: #310d13;
+  color: #fffaf3;
 }
 
 .rsvp-button {
   width: 100%;
   padding: 17px;
   margin-top: 8px;
-  border: 1px solid #713044;
+
+  border: 1px solid #f0d9a9;
   border-radius: 3px;
-  background: #713044;
-  color: #fffaf5;
+
+  background: linear-gradient(135deg, #e8cc91, #c69d5e);
+  color: #310d13;
+
   font-family: "Montserrat", sans-serif;
   font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
+
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .rsvp-button:hover {
-  background: #4a1e2c;
-  border-color: #4a1e2c;
+  background: #fffaf3;
+  transform: translateY(-2px);
 }
 
 .rsvp-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.error-message {
+  color: #ffb3b3;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.success-message {
+  max-width: 480px;
+  margin: 35px auto;
+  padding: 30px;
+
+  background: #310d13;
+  border: 1px solid #d9b778;
+  color: #fffaf3;
+  text-align: center;
+}
+
+.success-message h3 {
+  color: #f0d9a9;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.success-message p {
+  color: #fffaf3;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .rsvp-form {
+    padding: 25px 18px;
+    gap: 18px;
+  }
+
+  .rsvp-form input,
+  .rsvp-form select {
+    padding: 14px;
+  }
+}
+
 
 .error-message {
   color: #a52a2a;
@@ -967,4 +1029,62 @@ select:focus-visible {
     padding: 14px;
   }
 }
+
+/* ==========================================
+   ENGLISH / ITALIAN LANGUAGE SWITCHER
+========================================== */
+
+.language-switcher {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 9px 15px;
+  border: 1px solid rgba(217, 183, 120, 0.5);
+  background: rgba(49, 13, 19, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.language-button {
+  border: none;
+  background: transparent;
+  color: #c9b4aa;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.language-button:hover,
+.language-button.active {
+  color: #f0d9a9;
+}
+
+.language-button.active {
+  font-weight: 700;
+}
+
+.language-divider {
+  color: rgba(217, 183, 120, 0.5);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .language-switcher {
+    top: 18px;
+    right: 18px;
+    padding: 8px 12px;
+  }
+}
+
 
