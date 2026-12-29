@@ -309,7 +309,7 @@ select:focus-visible {
       rgba(38, 10, 16, 0.48),
       rgba(38, 10, 16, 0.72)
     ),
-    url("./images/jacy,manu wedding.jpeg")
+    url("/images/jace-manu-wedding.jpeg")
     center / cover no-repeat;
 
   position: relative;
